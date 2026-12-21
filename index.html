@@ -7,28 +7,101 @@
         <link rel="stylesheet" href="assets/style.css">
         <meta name="viewport" content="width=device-width, initial-scale=1" />
 	    <title>Alice on Earth</title>
+
+            <style>
+        .lawn {
+        position: relative;
+        width: 100%;
+        aspect-ratio: 1920 / 3667;
+        background-image: url("img/index/lawn-collage.png");
+        background-size: cover;
+        }
+
+        #start {
+            position: fixed;
+            inset: 0;
+            z-index: 10;
+            font-size: 2rem;
+            cursor: pointer;
+        }
+
+        #rabbit-hole {
+            position: absolute;
+            left: calc(1368 / 1920 * 100%);
+            top: calc(290 / 3667 * 100%);
+            width: calc(400 / 1920 * 100%);
+        }
+
+        #whiterabbit {
+            position: absolute;
+            left: calc(1300 / 1920 * 100%);
+            top: calc(500 / 3667 * 100%);
+            width: calc(250 / 1920 * 100%);
+            display: none;
+        }
+
+        #whiterabbit.visible {
+            display: block;
+        }
+
+        #rabbit-hole.active {
+            cursor: pointer;
+        }
+
+
+		#rabbit-1 {
+            position: absolute;
+            left: calc(854 / 1920 * 100%);
+            top: calc(3104 / 3667 * 100%);
+            width: calc(260 / 1920 * 100%);
+            /*transition: opacity 0.4s;*/
+            cursor: pointer;
+		}   
+
+        #rabbit-1.hidden {
+            opacity: 0;
+        }
+
+
+        
+    </style>
 	</head>
-	
-	<body>
+
+
+	<body class="home">
+       <button id="start">Follow the white rabbit</button> 
 	    <header>
-            <h1>Otter room</h1>
+            <h1>Alice on Earth</h1>
+            <a href="otters-room.html">Otters Room</a>
+            <a href="fireflies-room.html">Fireflies Room</a>
 		</header>
 
+			<main class="lawn">
+        <img id="rabbit-hole" src="img/index/rabbit-hole.jpeg" alt="rabbit hole">
+        <img id="whiterabbit" src="img/index/whiterabbit-1.png">
 
-		<div class="palco">
-			<img id="otter-1" draggable="false" class="otters" src="img/otter-room/otter-5.png" alt="otter-1">
-			<img id="otter-2" draggable="false" class="otters" src="img/otter-room/otter-6.png" alt="otter-2">
-		</div>
+
+        <div id="rabbits">
+			<img id="rabbit-1" draggable="false" src="img/index/coniglio-stile.png">
+        </div>
+
+            </main>
+
         
         <footer>
 
 
         </footer>
-		<script src="assets/otter-room.js"></script>
+        <script src="assets/index.js"></script>
 	</body>
 	
 </html>
+	
 
 
 
-
+<!-- in basso follow the steps
+ fare scrolling piu lungo
+https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/background-image
+center center repeat
+-->

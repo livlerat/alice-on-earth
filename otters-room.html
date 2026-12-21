@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+
+	<head>
+	    <meta charset="UTF-8">
+		<meta name="Author" content="Olivia Missale">
+        <link rel="stylesheet" href="assets/style.css">
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+	    <title>Alice on Earth</title>
+		<style>
+	        html {
+              background-image: url("img/otter-room/water-tile.png");
+			  background-repeat: repeat;
+        }		
+
+			body {
+ 			  min-width: 1920px;
+  			  min-height: 1080px;
+		}
+
+			.otters {
+				position: absolute;
+				cursor: grab;
+				touch-action: none;
+				user-select: none;
+				-webkit-user-drag: none;
+		}
+
+			.lake {
+				position: absolute;
+  				left: 50%;
+  				top: 50%;
+ 				transform: translate(-50%, -50%);
+				width: 300px;
+				aspect-ratio: 400 / 400;
+		}
+
+			#otter-1 {
+				left: calc(7 / 400 * 100%);
+				top: calc(4 / 400 * 100%);
+				width: calc(393 / 400 * 100%);
+		}
+
+			#otter-2 {
+				left: calc(7 / 400 * 100%);
+				top: calc(4 / 400 * 100%);
+				width: calc(393 / 400 * 100%);
+		}
+
+		</style>
+	</head>
+	
+	<body>
+	    <header>
+            <h1>Otter room</h1>
+		</header>
+
+
+		<div class="lake">
+			<img id="otter-1" draggable="false" class="otters" src="img/otter-room/otter-final-1.png" alt="otter-1">
+			<img id="otter-2" draggable="false" class="otters" src="img/otter-room/otter-final-2.png" alt="otter-2">
+		</div>
+        
+        <footer>
+
+
+        </footer>
+		<script src="assets/otter-room.js"></script>
+	</body>
+	
+</html>
+
+
+
+

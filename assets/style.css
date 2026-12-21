@@ -33,30 +33,15 @@ h1 {
   font-size: 4rem;
 }
 
-.otters {
-  position: absolute;
-  cursor: grab;
-  touch-action: none;
-  user-select: none;
-  -webkit-user-drag: none;
+
+
+.home {
+  margin: 0;
 }
 
-.palco {
+.lawn {
   position: relative;
   width: 100%;
-  max-width: 1200px;
-  aspect-ratio: 830 / 616;
+  aspect-ratio: 1920 / 1834;
+  background-size: cover;
 }
-
-#otter-1 {
-  left: calc(319 / 830 * 100%);
-  top: calc(30 / 616 * 100%);
-  width: calc(515 / 830 * 100%);
-}
-
-#otter-2 {
-  left: calc(58 / 830 * 100%);
-  top: calc(84 / 616 * 100%);
-  width: calc(539 / 830 * 100%);
-}
-

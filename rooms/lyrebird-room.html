@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <meta name="Author" content="Olivia Missale">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <title>Alice on Earth</title>
+
+    <style>
+      /* the page is at least as tall as the window */
+      body {
+        display: flex;
+        flex-direction: column;
+        min-height: 100vh;
+      }
+
+      /* the stage takes all the space under the header
+         and keeps the bird and the button in the middle */
+      .stage {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 24px;
+      }
+
+      #lyrebird {
+        width: min(500px, 80vw);
+      }
+
+      #record {
+        font-size: 1.5rem;
+        padding: 12px 32px;
+        cursor: pointer;
+      }
+
+      #lyrebird.singing {
+  animation: sing 0.3s ease-in-out infinite alternate;
+}
+
+#lyrebird.has-voice {
+  cursor: pointer;
+}
+
+@keyframes sing {
+  from { transform: rotate(-3deg); }
+  to   { transform: rotate(3deg) scale(1.03); }
+}
+
+        /* JAM BUTTON: always in the bottom right corner */
+
+        #jam-toggle {
+        position: fixed;
+        right: 24px;
+        bottom: 24px;
+        z-index: 5;
+        font-size: 1.2rem;
+        padding: 12px 24px;
+        cursor: pointer;
+        }
+
+        /* JAM */
+
+        #jam {
+        padding: 24px 0 120px;
+        }
+
+        #jam[hidden] {
+        display: none;
+        }
+
+        /* six birds in a row */
+        #jam-birds {
+        display: grid;
+        grid-template-columns: repeat(6, 1fr);
+        gap: 16px;
+        }
+
+        .jam-bird {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 8px;
+        }
+
+        .jam-bird-picture {
+        position: relative;
+        width: 100%;
+        cursor: pointer;
+        }
+
+        .jam-bird-picture img {
+        display: block;
+        width: 100%;
+        }
+
+        /* the colour overlay, cut out in the shape of the bird */
+        .jam-bird-picture::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: var(--color);
+        mix-blend-mode: color;
+        -webkit-mask-image: url("../assets/img/lyrebird-room/lyrebird.png");
+        mask-image: url("../assets/img/lyrebird-room/lyrebird.png");
+        -webkit-mask-size: 100% 100%;
+        mask-size: 100% 100%;
+        }
+
+        /* TRANSPORT */
+
+        #transport {
+        display: flex;
+        align-items: center;
+        gap: 24px;
+        margin-top: 32px;
+        }
+
+        /* SEQUENCER: one label column + 16 steps */
+
+        #sequencer {
+        display: grid;
+        grid-template-columns: 40px repeat(16, 1fr);
+        gap: 4px;
+        margin-top: 24px;
+        }
+
+        .row-label {
+        width: 24px;
+        aspect-ratio: 1;
+        border-radius: 50%;
+        background: var(--color);
+        align-self: center;
+        }
+
+        .step {
+        aspect-ratio: 1;
+        border: 2px solid var(--color);
+        background: transparent;
+        cursor: pointer;
+        }
+
+        .step.on {
+        background: var(--color);
+        }
+
+        /* the column that is playing right now */
+        .step.now {
+        outline: 3px solid black;
+        }
+
+        .stage[hidden] {
+            display: none;
+            }
+
+        .jam-bird-picture {
+            transition: transform 0.08s;
+        }
+
+        .jam-bird-picture.hit {
+            transform: scale(1.08);
+        }
+
+    </style>
+  </head>
+
+  <body>
+    <header>
+      <h1>Lyrebird room</h1>
+      <a href="../index.html">Back to the lawn</a>
+    </header>
+
+    <main class="stage">
+      <img id="lyrebird" src="../assets/img/lyrebird-room/lyrebird.webp" alt="A lyrebird">
+      <button id="record">Record</button>
+    </main>
+
+        <button id="jam-toggle">Start a bird jam</button>
+
+    <section id="jam" hidden>
+      <div id="jam-birds"></div>
+
+      <div id="transport">
+        <button id="play">Play</button>
+        <label>
+          Tempo
+          <input id="tempo" type="range" min="60" max="180" value="110">
+          <span id="tempo-value">110</span> BPM
+        </label>
+      </div>
+
+      <div id="sequencer"></div>
+    </section>
+
+    <script src="../assets/js/lyrebird-room.js"></script>
+  </body>
+
+</html>

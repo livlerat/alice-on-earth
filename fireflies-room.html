@@ -27,6 +27,20 @@
         display: block;
         cursor: pointer;
       }
+
+      #forest {
+        position: fixed;
+        inset: 0;
+        background-size: cover;
+        background-position: center;
+        opacity: 0;
+        transition: opacity 0.6s;
+      }
+
+      #forest.lit {
+        opacity: 1;
+      }
+      
     </style>
   </head>
 
@@ -36,6 +50,7 @@
       <a href="index.html">Back to the lawn</a>
     </header>
 
+    <div id="forest"></div>
     <canvas id="fireflies"></canvas>
 
     <script src="assets/fireflies-room.js"></script>

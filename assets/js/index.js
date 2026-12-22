@@ -1,5 +1,5 @@
 /* PATRICK
-const sound = new Audio("audio/patrick-rabbit.mp3");
+const sound = new Audio("assets/audio/patrick-rabbit.mp3");
 const rabbits = document.querySelectorAll(".rabbits");
 
 for (const rabbit of rabbits) {

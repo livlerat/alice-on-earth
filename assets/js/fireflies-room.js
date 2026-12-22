@@ -95,9 +95,9 @@ canvas.addEventListener("click", e => {
 const forest = document.querySelector("#forest");
 
 const backgrounds = [
-  "img/fireflies-room/forest-1.jpeg",
-  "img/fireflies-room/forest-2.jpeg",
-  "img/fireflies-room/forest-3.jpeg",
+  "../assets/img/fireflies-room/forest-1.jpeg",
+  "../assets/img/fireflies-room/forest-2.jpeg",
+  "../assets/img/fireflies-room/forest-3.jpeg",
 ];
 
 let bgIndex = 0;

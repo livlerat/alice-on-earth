@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <meta name="Author" content="Olivia Missale">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <title>Alice on Earth</title>
+
+    <style>
+  html {
+    background-color: black;
+  }
+
+  /* the page is at least as tall as the window */
+  body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    color: white;
+  }
+
+  /* the header floats over the flower, so the flower can start at the very top */
+  header {
+    position: absolute;
+    z-index: 1;
+  }
+
+  header a {
+    color: white;
+  }
+
+  /* the stage keeps the flower centred horizontally and stuck to the top */
+  .stage {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+  }
+
+  /* two frames on top of each other:
+     the new one fades in over the old one */
+  .frame-box {
+    position: relative;
+    height: 100vh;
+    aspect-ratio: 720 / 1214;
+  }
+
+  .frame-box img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    transition: opacity 2s;
+  }
+
+  #frame-next {
+    opacity: 0;
+  }
+
+  /* the time stays in the bottom right corner */
+  #clock {
+    position: fixed;
+    right: 50px;
+    bottom: 24px;
+    font-size: 1.2rem;
+    opacity: 0.6;
+  }
+</style>
+  </head>
+
+  <body>
+    <header>
+      <h1>Queen of the Night room</h1>
+      <a href="../index.html">Back to the lawn</a>
+    </header>
+
+    <main class="stage">
+      <div class="frame-box">
+        <img id="frame-now" alt="The Queen of the Night cactus flower">
+        <img id="frame-next" alt="">
+      </div>
+      <p id="clock"></p>
+    </main>
+
+    <script src="../assets/js/queen-of-the-night-room.js"></script>
+  </body>
+
+</html>

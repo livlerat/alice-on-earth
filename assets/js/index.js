@@ -12,17 +12,15 @@ for (const rabbit of rabbits) {
 
 //PULSANTE
 
+/*
 document.querySelector("#start").addEventListener("click", e => {
   e.currentTarget.remove();
 });
+*/
 
-
+// the page opens at the bottom of the lawn
 history.scrollRestoration = "manual";
-
-window.addEventListener("load", () => {
-  window.scrollTo(0, document.documentElement.scrollHeight);
-});
-
+window.scrollTo(0, document.documentElement.scrollHeight);
 
 //Primo coniglio
 

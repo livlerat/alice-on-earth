@@ -113,7 +113,16 @@ const COLORS = ["#ff4d6d", "#ff9f1c", "#ffd60a", "#2ec4b6", "#3a86ff", "#9d4edd"
 const STEPS = 16;                  // steps in one bar
 const LOOKAHEAD = 0.1;             // seconds of sound scheduled in advance
 const TICK = 25;                   // ms between two scheduler checks
-const BIRD_IMAGE = "../assets/img/lyrebird-room/lyrebird.png";
+
+// one photo per bird, in the same order as COLORS
+const BIRD_IMAGES = [
+  "../assets/img/lyrebird-room/lyrebird-red.png",
+  "../assets/img/lyrebird-room/lyrebird-orange.png",
+  "../assets/img/lyrebird-room/lyrebird-yellow.png",
+  "../assets/img/lyrebird-room/lyrebird-green.png",
+  "../assets/img/lyrebird-room/lyrebird-blue.png",
+  "../assets/img/lyrebird-room/lyrebird-purple.png",
+];
 
 // ELEMENTS
 
@@ -152,10 +161,11 @@ function atTime(time, fn) {
   setTimeout(fn, Math.max(0, delay));
 }
 
-// BIRDS: one object per colour, with its sound and its 16 steps
+// BIRDS: one object per colour, with its photo, its sound and its 16 steps
 
-const birds = COLORS.map(color => ({
+const birds = COLORS.map((color, i) => ({
   color,
+  image: BIRD_IMAGES[i],               // the photo in this colour
   buffer: null,                        // the recorded sound, ready to play
   steps: new Array(STEPS).fill(false), // which steps are on
 }));
@@ -163,12 +173,12 @@ const birds = COLORS.map(color => ({
 const columns = Array.from({ length: STEPS }, () => []); // step elements, by column
 
 for (const jamBird of birds) {
-  // the bird with its colour overlay and its record button
+  // the bird with its photo and its record button
   const box = document.createElement("div");
   box.className = "jam-bird";
   box.style.setProperty("--color", jamBird.color);
   box.innerHTML = `
-    <div class="jam-bird-picture"><img src="${BIRD_IMAGE}" alt="A lyrebird"></div>
+    <div class="jam-bird-picture"><img src="${jamBird.image}" alt="A lyrebird"></div>
     <button>Record</button>
   `;
   jamBirds.appendChild(box);

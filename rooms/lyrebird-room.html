@@ -97,19 +97,6 @@
         width: 100%;
         }
 
-        /* the colour overlay, cut out in the shape of the bird */
-        .jam-bird-picture::after {
-        content: "";
-        position: absolute;
-        inset: 0;
-        background: var(--color);
-        mix-blend-mode: color;
-        -webkit-mask-image: url("../assets/img/lyrebird-room/lyrebird.png");
-        mask-image: url("../assets/img/lyrebird-room/lyrebird.png");
-        -webkit-mask-size: 100% 100%;
-        mask-size: 100% 100%;
-        }
-
         /* TRANSPORT */
 
         #transport {
@@ -174,7 +161,7 @@
     </header>
 
     <main class="stage">
-      <img id="lyrebird" src="../assets/img/lyrebird-room/lyrebird.webp" alt="A lyrebird">
+      <img id="lyrebird" src="../assets/img/lyrebird-room/lyrebird.png" alt="A lyrebird">
       <button id="record">Record</button>
     </main>
 
